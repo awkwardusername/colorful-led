@@ -138,3 +138,8 @@ $settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGo
 Register-ScheduledTask -TaskName "Colorful-Motherboard-RGB" `
     -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force
 ```
+
+## License
+
+Licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** (`LicenseRef-MITNC-1.0`). See [LICENSE](LICENSE) for full terms.
+
