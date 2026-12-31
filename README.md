@@ -2,9 +2,21 @@
 
 Zero-dependency, pure-userspace Windows HID CLI tool for controlling static ARGB/RGB lighting on the **Colorful CVN B650M GAMING FROZEN V14** motherboard (`USB\VID_2F4C&PID_1000`, `iGameMBoard_JW_X570`).
 
-- **Zero kernel drivers** (pure Win32 `setupapi.dll` + `hid.dll` + `kernel32.dll` `WriteFile`)
+- **Zero kernel drivers** (pure Win32 `setupapi.dll` + `hid.dll` + `kernel32.dll` `WriteFile`, loaded from `System32`)
 - **Zero background daemon** (sets hardware-latched frame and exits in `<50ms`)
 - **Zero CGO / runtime dependencies** (single static Go binary)
+
+## Compatible Windows Versions
+
+Supports **64-bit (x64) Windows 10, Windows 11, and Windows Server 2016 or newer** (minimum OS build `10240` for client, `14393` for server, per Go 1.24+). Because no kernel driver (`WinRing0`, etc.) is used, it works with **Secure Boot**, **Core Isolation / Memory Integrity (HVCI)**, and the **Microsoft Vulnerable Driver Blocklist** enabled.
+
+| Edition | Compatible Versions & OS Builds (x64) |
+| --- | --- |
+| **Windows 10** | `1507` (10240 / LTSB 2015), `1511` (10586), `1607` (14393 / LTSB 2016), `1703` (15063), `1709` (16299), `1803` (17134), `1809` (17763 / LTSC 2019), `1903` (18362), `1909` (18363), `2004` (19041), `20H2` (19042), `21H1` (19043), `21H2` (19044 / LTSC 2021), `22H2` (19045) |
+| **Windows 11** | `21H2` (22000), `22H2` (22621), `23H2` (22631), `24H2` (26100 / LTSC 2024), `25H2` (26200) and newer |
+| **Windows Server** | `2016` (14393), `2019` (17763), `2022` (20348), `2025` (26100) and newer |
+
+Windows 8.1 / Server 2012 R2 (build `9600`) and earlier are not supported (Go 1.21+ runtime minimum is Windows 10 / Server 2016).
 
 ## Build
 
